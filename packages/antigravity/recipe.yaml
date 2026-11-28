@@ -19,4 +19,5 @@ about:
     Antigravity CLI (agy) is Google's native command-line interface for
     autonomous software engineering workflows.
 extra:
-  update: curl -fsSL "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json" | jq -r '.version'
+  update: get-version-github antigravity/antigravity-cli
+  changelog: get-changelog-github antigravity/antigravity-cli
