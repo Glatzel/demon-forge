@@ -15,3 +15,4 @@ case "${TARGET_PLATFORM:-}" in
 esac
 tar -xzf "agy.tar.gz" -C "${PREFIX}/bin"
 ln -sf ./antigravity "$PREFIX/bin/agy"
+cp -r "$RECIPE_DIR/etc" "$PREFIX/"
