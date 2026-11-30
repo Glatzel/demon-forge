@@ -100,7 +100,7 @@ _robin-map,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.
 rtk,windows-latest,,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 rufus,windows-latest,,,,
 rustup,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
-solidcraft,windows-latest,,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
+solidcraft,windows-latest,,ubuntu-latest,ubuntu-26.04-arm,
 spek,windows-latest,,,,
 sys-dnc,windows-latest,,,,
 sys-icaros,windows-latest,,,,
