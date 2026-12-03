@@ -1,6 +1,6 @@
 context:
   name: zed
-  version: "1.30.2"
+  version: "1.31.0"
 package:
   version: ${{ version }}
   name: ${{ name }}
