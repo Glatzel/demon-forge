@@ -1,6 +1,6 @@
 context:
   name: ttyw
-  version: "2026.10.11"
+  version: "2026.12.0"
 package:
   version: ${{ version }}
   name: ${{ name }}
