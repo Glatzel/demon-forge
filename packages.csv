@@ -67,6 +67,7 @@ esp-generate,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-2
 espflash,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 eza,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 fd,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
+fieldcraft,windows-latest,,ubuntu-latest,ubuntu-26.04-arm,
 font-cascadia-mono,,,,,ubuntu-latest
 font-hack,,,,,ubuntu-latest
 fornax-py,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,

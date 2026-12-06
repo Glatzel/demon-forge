@@ -1,0 +1,28 @@
+context:
+  name: fieldcraft
+  version: "0.9.1"
+
+package:
+  version: ${{ version }}
+  name: ${{ name }}
+build:
+  number: 0
+requirements:
+  build:
+    - ${{ compiler('rust') }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+tests:
+  - package_contents:
+      bin:
+        - fieldcraft
+        - fieldcraft-cli
+
+about:
+  homepage: https://tangency-labs.github.io/fieldcraft/
+  license: MIT OR Apache-2.0
+  summary: Open-source CAE application in pure Rust for meshing, FEA, heat transfer, and CFD
+  repository: https://github.com/tangency-labs/fieldcraft
+extra:
+  update: get-version-github tangency-labs/$pkg_name
+  changelog: get-changelog-github tangency-labs/$pkg_name v
