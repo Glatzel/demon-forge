@@ -113,7 +113,7 @@ a new patching layout, stop and ask rather than inventing one.
   creates an `update/<pkg>` branch, updates the quoted version and resets the
   build number, and opens a `chore` PR. Do not duplicate that work.
 - `scripts/update.ps1` expects `recipe.yaml` to have a two-space-indented,
-  double-quoted version (`^  version: "[\d\.]+"`) and `  number: \d+`, and
+  double-quoted version (`^  version: "[\d\.]+"`) and `number: \d+`, and
   validates versions as dot-separated integers
   (`^(0|[1-9]\d*)(\.(0|[1-9]\d*))*$`). Available `extra.update` /
   `extra.changelog` helpers are `get-version-github`,
