@@ -105,9 +105,8 @@ a new patching layout, stop and ask rather than inventing one.
     `util.sh` / `util.ps1` (e.g. `--config "profile.release.lto='thin'" --config profile.release.codegen-units=16`,
     using TOML single quotes so PowerShell does not strip quotes). Setting
     `export CARGO_TARGET_DIR="$PWD/target"` on Unix avoids recompiling shared
-    dependencies across multiple `cargo_build` calls, and runner-sized
-    `CARGO_BUILD_JOBS` (based on runner CPUs and RAM, e.g., ~3 GB per job with
-    4 GB OS headroom, as in `packages/solidcraft/build.{sh,ps1}`) prevents OOM.
+    dependencies across multiple `cargo_build` calls, and `CARGO_BUILD_JOBS=2`
+    on Linux reduces peak memory.
 - `.github/workflows/update.yml` runs hourly (`0 * * * *`) and can be
   dispatched manually. It reads each maintained recipe's `extra.update`,
   creates an `update/<pkg>` branch, updates the quoted version and resets the
