@@ -1,0 +1,31 @@
+context:
+  name: kicad
+package:
+  version: "10.0.8"
+  name: ${{ name }}
+build:
+  number: 0
+tests:
+  - package_contents:
+      bin:
+        - ${{ name }}/bin/${{ name }}
+        - ${{ name }}/bin/${{ name }}-cli
+  - script:
+      interpreter: powershell
+      content: |
+        & "$env:PREFIX/bin/kicad/bin/kicad-cli.exe" --version
+
+about:
+  homepage: https://www.kicad.org
+  license: GPL-3.0-or-later
+  summary: Cross-platform open-source electronics design automation suite
+  description: >
+    KiCad is an open-source software suite for Electronic Design Automation
+    (EDA). It provides tools for schematic capture, PCB layout, 3D board
+    visualization, Gerber viewing, and SPICE simulation.
+  documentation: https://docs.kicad.org/
+  repository: https://gitlab.com/kicad/code/kicad
+
+extra:
+  update: get-version-github KiCad/kicad-source-mirror
+  changelog: get-changelog-github KiCad/kicad-source-mirror
