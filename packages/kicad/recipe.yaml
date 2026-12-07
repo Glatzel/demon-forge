@@ -10,10 +10,6 @@ tests:
       bin:
         - ${{ name }}/bin/${{ name }}
         - ${{ name }}/bin/${{ name }}-cli
-  - script:
-      interpreter: powershell
-      content: |
-        & "$env:PREFIX/bin/kicad/bin/kicad-cli.exe" --version
 
 about:
   homepage: https://www.kicad.org

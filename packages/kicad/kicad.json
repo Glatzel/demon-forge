@@ -7,7 +7,7 @@
             "name": "kicad",
             "description": "Launch kicad",
             "command": [
-                "{{ PREFIX }}/bin/kicad/bin/kicad.exe"
+                "{{ PREFIX }}/kicad/bin/kicad.exe"
             ],
             "platforms": {
                 "win": {
