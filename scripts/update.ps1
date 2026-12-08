@@ -87,14 +87,8 @@ function get-version-text
 
 function get-changelog-github
 {
-    param($repo, $prefix="")
-    if ($prefix)
-    {
+    param($repo, $prefix="")   
         Write-Output "https://github.com/$repo/releases/tag/$prefix$version"
-    } else
-    {
-        Write-Output "https://github.com/$repo/releases/latest"
-    }
 }
 
 # Emit a summary-table row. The main thread collects these (in package order)
