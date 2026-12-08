@@ -87,7 +87,7 @@ function get-version-text
 
 function get-changelog-github
 {
-    param($repo, $prefix="")   
+    param($repo, $prefix="")
         Write-Output "https://github.com/$repo/releases/tag/$prefix$version"
 }
 
