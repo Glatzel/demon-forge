@@ -1,6 +1,6 @@
 context:
   name: fieldcraft
-  version: "0.9.1"
+  version: "0.10.1"
 
 package:
   version: ${{ version }}
