@@ -1,12 +1,27 @@
-ROOT=$(git rev-parse --show-toplevel)
-. "$ROOT/scripts/util.sh"
-case "$target_platform" in
-    linux-64|linux-aarch64)
-        export CARGO_BUILD_JOBS=2
+set -euo pipefail
+
+case "${TARGET_PLATFORM:-}" in
+    linux-64)
+        ARCH="x86_64"
+        ;;
+    linux-aarch64)
+        ARCH="aarch64"
+        ;;
+    *)
+        echo "Unsupported platform: ${TARGET_PLATFORM:-unknown}" >&2
+        exit 1
         ;;
 esac
-export CARGO_TARGET_DIR="$PWD/target"
-cargo_build --git https://github.com/tangency-labs/solidcraft --tag "v$PKG_VERSION" --bin solidcraft-cli --config "profile.release.lto='thin'" --config profile.release.codegen-units=16 solidcraft-cli
-cargo_build --git https://github.com/tangency-labs/solidcraft --tag "v$PKG_VERSION" --config "profile.release.lto='thin'" --config profile.release.codegen-units=16 solidcraft
-mkdir -p "$PREFIX/Menu"
+
+ASSET="${PKG_NAME}-${PKG_VERSION}-linux-${ARCH}.tar.gz"
+gh release download "v${PKG_VERSION}" \
+    -R "tangency-labs/${PKG_NAME}" \
+    -p "$ASSET" \
+    -O "./${ASSET}"
+
+mkdir -p ./extracted "$PREFIX/bin" "$PREFIX/Menu"
+tar -xzf "./${ASSET}" -C ./extracted
+cp "./extracted/${PKG_NAME}-${PKG_VERSION}-linux-${ARCH}/bin/solidcraft" "$PREFIX/bin/solidcraft"
+cp "./extracted/${PKG_NAME}-${PKG_VERSION}-linux-${ARCH}/bin/solidcraft-cli" "$PREFIX/bin/solidcraft-cli"
+chmod +x "$PREFIX/bin/solidcraft" "$PREFIX/bin/solidcraft-cli"
 cp "${RECIPE_DIR}/${PKG_NAME}.json" "$PREFIX/Menu"
