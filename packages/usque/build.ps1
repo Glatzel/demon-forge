@@ -15,7 +15,7 @@ $usqueExe = Get-ChildItem -Path $extractDir -Recurse -Filter "usque.exe" | Selec
 if (-not $usqueExe) { throw "usque.exe not found in extracted MSI" }
 $appDir = $usqueExe.DirectoryName
 
-$destDir = "$env:PREFIX/bin/${env:PKG_NAME}"
+$destDir = "$env:PREFIX/${env:PKG_NAME}"
 New-Item $destDir -ItemType Directory -Force | Out-Null
 Get-ChildItem -Path $appDir -Exclude "*.msi" | Copy-Item -Destination $destDir -Recurse -Force
 
