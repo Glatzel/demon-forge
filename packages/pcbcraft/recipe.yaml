@@ -1,0 +1,24 @@
+context:
+  name: pcbcraft
+  version: "0.2.0"
+
+package:
+  version: ${{ version }}
+  name: ${{ name }}
+build:
+  number: 0
+tests:
+  - package_contents:
+      bin:
+        - pcbcraft
+        - pcbcraft-cli
+  - script: pcbcraft-cli --version
+
+about:
+  homepage: https://app.pcbcraft.io
+  license: MIT OR Apache-2.0
+  summary: Electronics design that feels like KiCad, built for people and agents to work on the same board
+  repository: https://github.com/tangency-labs/pcbcraft
+extra:
+  update: get-version-github tangency-labs/$pkg_name
+  changelog: get-changelog-github tangency-labs/$pkg_name v
