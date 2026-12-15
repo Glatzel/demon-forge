@@ -3,7 +3,11 @@ $ROOT = git rev-parse --show-toplevel
 
 $env:ARGUS_BUILD_METADATA = ""
 $targetDir = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path (Get-Location).Path "target" }
-$targetRelease = Join-Path $targetDir "release"
+$targetRelease = if ($env:CARGO_BUILD_TARGET) {
+    Join-Path $targetDir "$env:CARGO_BUILD_TARGET/release"
+} else {
+    Join-Path $targetDir "release"
+}
 
 $cargo_arg = @(
     'build'
