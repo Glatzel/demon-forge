@@ -1,0 +1,38 @@
+context:
+  name: argus
+  version: "0.8.0"
+
+package:
+  version: ${{ version }}
+  name: ${{ name }}
+
+source:
+  url: https://github.com/Ray-lea/Argus/archive/refs/tags/v${{ version }}.tar.gz
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - ${{ compiler('rust') }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+
+tests:
+  - package_contents:
+      bin:
+        - argus
+
+about:
+  homepage: https://argustask.com
+  license: AGPL-3.0-or-later
+  summary: Modern Windows task manager built with Rust and GPUI Kit
+  description: >
+    Argus is a modern task manager for Windows built with Rust and GPUI Kit.
+    It monitors processes, CPU, memory, GPU, disk, network, and services with a
+    native desktop interface.
+  repository: https://github.com/Ray-lea/Argus
+
+extra:
+  update: get-version-github Ray-lea/Argus
+  changelog: get-changelog-github Ray-lea/Argus v
