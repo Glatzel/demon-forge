@@ -1,12 +1,24 @@
-ROOT=$(git rev-parse --show-toplevel)
-. "$ROOT/scripts/util.sh"
-case "$target_platform" in
-    linux-64|linux-aarch64)
-        export CARGO_BUILD_JOBS=2
+set -euo pipefail
+
+case "${TARGET_PLATFORM:-}" in
+    linux-64)
+        ARCH="x86_64"
+        ;;
+    *)
+        echo "Unsupported platform: ${TARGET_PLATFORM:-unknown}" >&2
+        exit 1
         ;;
 esac
-export CARGO_TARGET_DIR="$PWD/target"
-cargo_build --git https://github.com/tangency-labs/fieldcraft --tag "v$PKG_VERSION" --config "profile.release.lto='thin'" --config profile.release.codegen-units=16 fieldcraft-cli
-cargo_build --git https://github.com/tangency-labs/fieldcraft --tag "v$PKG_VERSION" --config "profile.release.lto='thin'" --config profile.release.codegen-units=16 fieldcraft
-mkdir -p "$PREFIX/Menu"
+
+ASSET="${PKG_NAME}-${PKG_VERSION}-linux-${ARCH}.tar.gz"
+gh release download "v${PKG_VERSION}" \
+    -R "tangency-labs/${PKG_NAME}" \
+    -p "$ASSET" \
+    -O "./${ASSET}"
+
+mkdir -p ./extracted "$PREFIX/bin" "$PREFIX/Menu"
+tar -xzf "./${ASSET}" -C ./extracted
+cp "./extracted/${PKG_NAME}-${PKG_VERSION}-linux-${ARCH}/bin/fieldcraft" "$PREFIX/bin/fieldcraft"
+cp "./extracted/${PKG_NAME}-${PKG_VERSION}-linux-${ARCH}/bin/fieldcraft-cli" "$PREFIX/bin/fieldcraft-cli"
+chmod +x "$PREFIX/bin/fieldcraft" "$PREFIX/bin/fieldcraft-cli"
 cp "${RECIPE_DIR}/${PKG_NAME}.json" "$PREFIX/Menu"
