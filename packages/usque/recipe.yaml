@@ -1,0 +1,28 @@
+context:
+  name: usque
+  version: "0.4.0"
+
+package:
+  version: ${{ version }}
+  name: ${{ name }}
+build:
+  number: 0
+tests:
+  - package_contents:
+      bin:
+        - ${{ name }}/usque
+        - ${{ name }}/usque-engine
+
+about:
+  homepage: https://github.com/GeorgeXie2333/usque-app/wiki
+  license: MIT
+  summary: Unofficial Cloudflare WARP MASQUE client for desktop
+  description: >
+    Usque is an unofficial client compatible with Cloudflare WARP services,
+    combining a native Flutter interface with a Rust MASQUE engine supporting
+    SOCKS5 and HTTP proxies, chain proxies, and routing rules.
+  repository: https://github.com/GeorgeXie2333/usque-app
+
+extra:
+  update: get-version-github GeorgeXie2333/usque-app
+  changelog: get-changelog-github GeorgeXie2333/usque-app v
