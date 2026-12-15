@@ -116,6 +116,7 @@ toolbox,,,,,ubuntu-latest
 ttyw,windows-latest,,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 ueberzugpp,,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 upx,windows-latest,,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
+usque-app,windows-latest,,,,
 vs-buildtools,windows-latest,,,,
 xerj,windows-latest,,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 xray,windows-latest,,ubuntu-latest,ubuntu-26.04-arm,
