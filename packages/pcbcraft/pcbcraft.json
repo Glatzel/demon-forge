@@ -1,0 +1,19 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "$id": "https://schemas.conda.io/menuinst-1.schema.json",
+    "menu_name": "pcbcraft",
+    "menu_items": [
+        {
+            "name": "pcbcraft",
+            "description": "Launch pcbcraft",
+            "command": [
+                "{{ PREFIX }}/bin/pcbcraft"
+            ],
+            "platforms": {
+                "win": {
+                    "desktop": false
+                }
+            }
+        }
+    ]
+}

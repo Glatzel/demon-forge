@@ -90,6 +90,7 @@ obs-studio,windows-latest,,,,
 opencolorio-config-aces,,,,,ubuntu-latest
 orc,windows-latest,,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 panda-cad,windows-latest,,,,
+pcbcraft,windows-latest,,ubuntu-latest,,
 peazip,windows-latest,,,,
 proj,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 pureref,windows-latest,,,,
