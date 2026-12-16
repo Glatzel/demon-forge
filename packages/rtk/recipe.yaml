@@ -2,7 +2,7 @@ context:
   name: rtk
 
 package:
-  version: "1.3.0"
+  version: "1.4.0"
   name: ${{ name }}
 build:
   number: 0
