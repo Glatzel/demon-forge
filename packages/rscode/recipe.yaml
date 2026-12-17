@@ -5,12 +5,24 @@ package:
   name: ${{ name }}
 build:
   number: 0
+requirements:
+  build:
+    - ${{ compiler('rust') }}
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - nodejs >=24,<25
+    - zig ==0.17.1
+    - jq
+    - 7zip
 tests:
   - package_contents:
       bin:
         - ${{ name }}/${{ name }}
       files:
+        - ${{ name }}/bun.exe
         - ${{ name }}/resources/app/product.json
+        - ${{ name }}/resources/app/out-exthost/bootstrap-exthost.js
 about:
   homepage: https://rscode.app
   license: Apache-2.0
