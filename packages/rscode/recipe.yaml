@@ -1,0 +1,26 @@
+context:
+  name: rscode
+package:
+  version: "1.151.0.3"
+  name: ${{ name }}
+build:
+  number: 0
+tests:
+  - package_contents:
+      bin:
+        - ${{ name }}/${{ name }}
+      files:
+        - ${{ name }}/resources/app/product.json
+about:
+  homepage: https://rscode.app
+  license: Apache-2.0
+  summary: Visual Studio Code, rebuilt in Rust
+  description: >
+    RSCode is a native Rust rebuild of Visual Studio Code on GPUI, providing
+    the VS Code editor, workbench, and extension support with faster startup
+    and lower memory use.
+  documentation: https://github.com/rokartur/rscode#readme
+  repository: https://github.com/rokartur/rscode
+extra:
+  update: get-version-github rokartur/rscode
+  changelog: get-changelog-github rokartur/rscode v
