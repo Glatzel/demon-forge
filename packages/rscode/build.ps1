@@ -20,10 +20,6 @@ foreach ($candidate in $gitCandidates) {
     if ($candidate -and (Test-Path (Join-Path $candidate 'usr\bin'))) { $gitRoot = $candidate; break }
 }
 if (-not $gitRoot) { throw "Git for Windows not found" }
-foreach ($sub in @('mingw64\bin', 'usr\bin', 'bin')) {
-    $dir = Join-Path $gitRoot $sub
-    if (Test-Path $dir) { $env:Path = "$dir;$env:Path" }
-}
 git config --global core.autocrlf false
 git config --global core.eol lf
 git config --global core.longpaths true
@@ -63,6 +59,9 @@ finally {
     $env:CARGO_TARGET_DIR = $savedTarget
 }
 $env:Path = "$(Join-Path $cargoGcRoot 'bin');$env:Path"
+$basePath = $env:Path
+# Git for Windows' usr/bin also has link.exe, which must not shadow MSVC's linker.
+$unixPath = "$gitRoot\mingw64\bin;$gitRoot\usr\bin;$gitRoot\bin;$basePath"
 
 $src = Join-Path $work 'src'
 Push-Location $work
@@ -86,11 +85,13 @@ try {
     }
     finally { Pop-Location }
 
+    $env:Path = $unixPath
     bash port/tools/fetch-builtin-extensions
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     bun port/tools/build-exthost
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    $env:Path = $basePath
 
     $cargoArgs = @(
         'gc'
@@ -123,8 +124,10 @@ try {
     }
     finally { Pop-Location }
 
+    $env:Path = $unixPath
     bun port/tools/package-windows
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    $env:Path = $basePath
 
     $targetDir = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $src 'native/target' }
     $appDir = Join-Path $targetDir 'RSCode-win32-x64'
