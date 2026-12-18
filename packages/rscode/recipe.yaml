@@ -1,7 +1,7 @@
 context:
   name: rscode
 package:
-  version: "1.151.0.3"
+  version: "1.151.0.4"
   name: ${{ name }}
 build:
   number: 0
