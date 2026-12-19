@@ -1,6 +1,6 @@
 context:
   name: solidcraft
-  version: "0.67.1"
+  version: "0.68.0"
 
 package:
   version: ${{ version }}
