@@ -83,7 +83,7 @@ font-hack,,,,,ubuntu-latest
 fornax-py,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 github-action-runner,windows-latest,,ubuntu-latest,ubuntu-26.04-arm,
 hexyl,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
-hwinfo,windows-latest,,,,
+_hwinfo,windows-latest,,,,
 hyperfine,windows-latest,macos-latest,ubuntu-latest+ci-linux-release,ubuntu-26.04-arm+ci-linux-release,
 imagemagick,windows-latest,,,,
 jq,windows-latest,,,,
