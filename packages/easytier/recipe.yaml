@@ -1,6 +1,6 @@
 context:
   name: easytier
-  version: "2.6.4"
+  version: "2.7.2"
 package:
   version: ${{ version }}
   name: ${{ name }}
