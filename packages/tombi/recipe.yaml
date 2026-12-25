@@ -1,6 +1,6 @@
 context:
   name: tombi
-  version: "1.12.5"
+  version: "1.12.6"
 package:
   version: ${{ version }}
   name: ${{ name }}
