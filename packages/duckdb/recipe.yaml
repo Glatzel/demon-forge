@@ -62,7 +62,7 @@ outputs:
         - if: unix
           then:
             - include/**
-            - lib/libduckdb_static.a
+            - lib/*.a
             - lib/cmake/**
         - if: win
           then:
