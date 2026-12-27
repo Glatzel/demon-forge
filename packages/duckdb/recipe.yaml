@@ -1,12 +1,14 @@
 context:
   name: duckdb
   version: "2.0.1"
-  number: 0
+  number: 1
 recipe:
   version: ${{version}}
   name: ${{ name }}
 source:
   - url: https://github.com/duckdb/duckdb/archive/refs/tags/v${{ version }}.tar.gz
+    patches:
+      - dynamically-link-cli.patch
 outputs:
   - staging:
       name: ${{name}}-build
@@ -89,6 +91,10 @@ outputs:
   - package:
       name: ${{name}}-cli
     inherit: ${{ name }}-build
+    requirements:
+      host:
+        - if: unix
+          then: ${{ name }}-rt
     build:
       number: ${{ number }}
       files:
