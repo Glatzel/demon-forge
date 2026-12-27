@@ -93,7 +93,8 @@ outputs:
     inherit: ${{ name }}-build
     requirements:
       host:
-        - ${{ name }}-rt
+        - if: unix
+          then: ${{ name }}-rt
     build:
       number: ${{ number }}
       files:
