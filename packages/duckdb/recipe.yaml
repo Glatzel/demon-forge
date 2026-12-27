@@ -7,6 +7,8 @@ recipe:
   name: ${{ name }}
 source:
   - url: https://github.com/duckdb/duckdb/archive/refs/tags/v${{ version }}.tar.gz
+    patches:
+      - dynamically-link-cli.patch
 outputs:
   - staging:
       name: ${{name}}-build
@@ -89,6 +91,9 @@ outputs:
   - package:
       name: ${{name}}-cli
     inherit: ${{ name }}-build
+    requirements:
+      host:
+        - ${{ name }}-rt
     build:
       number: ${{ number }}
       files:
