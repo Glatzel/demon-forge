@@ -25,6 +25,68 @@ outputs:
         - ninja
         - python
   - package:
+      name: ${{ name }}-rt
+    inherit: ${{ name }}-build
+    requirements:
+      run_exports:
+        - ${{ pin_subpackage('duckdb-rt', upper_bound='x.x') }}
+    build:
+      number: ${{ number }}
+      files:
+        - if: osx
+          then: lib/libduckdb*.dylib
+        - if: linux
+          then: lib/libduckdb.so*
+        - if: win
+          then: Library/bin/duckdb.dll
+    tests:
+      - package_contents:
+          files:
+            - if: linux
+              then: lib/libduckdb.so
+            - if: osx
+              then: lib/libduckdb.dylib
+            - if: win
+              then: Library/bin/duckdb.dll
+  - package:
+      name: ${{ name }}-dev
+    inherit: ${{ name }}-build
+    requirements:
+      host:
+        - ${{ name }}-rt
+      run_exports:
+        - ${{ pin_subpackage('duckdb-rt', upper_bound='x.x') }}
+    build:
+      number: ${{ number }}
+      files:
+        - if: unix
+          then:
+            - include/**
+            - lib/libduckdb_static.a
+            - lib/cmake/**
+        - if: win
+          then:
+            - Library/include/**
+            - Library/lib/*.lib
+            - Library/cmake/**
+    tests:
+      - package_contents:
+          include:
+            - duckdb.h
+            - duckdb.hpp
+            - duckdb_extension.h
+            - duckdb_static_extension.h
+          files:
+            - if: unix
+              then:
+                - lib/libduckdb_static.a
+                - lib/cmake/DuckDB/DuckDBConfig.cmake
+            - if: win
+              then:
+                - Library/lib/duckdb.lib
+                - Library/lib/duckdb_static.lib
+                - Library/cmake/DuckDBConfig.cmake
+  - package:
       name: ${{name}}-cli
     inherit: ${{ name }}-build
     build:
