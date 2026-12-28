@@ -1,0 +1,28 @@
+context:
+  name: kitab
+package:
+  version: "1.70.2"
+  name: ${{ name }}
+build:
+  number: 0
+tests:
+  - package_contents:
+      bin:
+        - ${{ name }}/${{ name }}
+      files:
+        - ${{ name }}/bin/kitab.exe
+        - ${{ name }}/kitab_shell.dll
+        - ${{ name }}/portable
+about:
+  homepage: https://kitab.t21.dev
+  license: AGPL-3.0-or-later
+  summary: GPU-accelerated reader for PDF, books, and Markdown
+  description: >
+    Kitab is a desktop reader for PDF, books, and Markdown written in Rust and
+    rendered on the GPU with GPUI. MuPDF renders the pages without embedding a
+    browser engine.
+  documentation: https://github.com/t21dev/kitab#readme
+  repository: https://github.com/t21dev/kitab
+extra:
+  update: get-version-github t21dev/kitab
+  changelog: get-changelog-github t21dev/kitab v
