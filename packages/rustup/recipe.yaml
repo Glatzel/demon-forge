@@ -5,7 +5,7 @@ package:
   version: ${{ version }}
   name: ${{ name }}
 build:
-  number: 0
+  number: 1
 requirements:
   build:
     - ${{ compiler('rust') }}
@@ -14,10 +14,13 @@ requirements:
     - pkg-config
     - ${{'perl' if linux}}
     - ${{'make' if linux}}
+  run:
+    - sccache
 tests:
   - package_contents:
       files:
         - .cargo/bin/rustup*
+        - .cargo/config.toml
 
   - script:
     - rustup install stable
