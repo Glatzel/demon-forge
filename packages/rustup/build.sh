@@ -3,6 +3,7 @@ ROOT=$(git rev-parse --show-toplevel)
 cargo_build --features vendored-openssl --git https://github.com/rust-lang/rustup --tag "$PKG_VERSION" rustup
 cp -r "$RECIPE_DIR/unix/etc" "$PREFIX/"
 mkdir -p "$PREFIX/.cargo/bin"
+cp "$RECIPE_DIR/cargo/config.toml" "$PREFIX/.cargo/config.toml"
 mv "$PREFIX/bin/rustup-init" "$PREFIX/.cargo/bin/rustup"
 for i in \
     cargo \
