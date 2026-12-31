@@ -1,7 +1,7 @@
 context:
   name: xray
 package:
-  version: "26.12.22"
+  version: "26.12.31"
   name: ${{ name }}
 build:
   number: 0
